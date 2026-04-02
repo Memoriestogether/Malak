@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محمد ❤️ ملك</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* التنسيقات الأساسية */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Cairo', sans-serif;
+  background: #0f0f1a;
+  color: white;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.heart-particle {
+  position: fixed;
+  color: rgba(255, 75, 125, 0.6);
+  font-size: 15px;
+  user-select: none;
+  pointer-events: none;
+  z-index: 0;
+  animation: fall linear forwards;
+}
+@keyframes fall { to { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+
+.page {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: 0.5s ease;
+  display: none;
+  height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+.page.active { opacity: 1; transform: scale(1); display: flex; flex-direction: column; }
+
+#intro { justify-content: center; align-items: center; text-align: center; }
+.intro-bg {
+  width: 100%; height: 100%;
+  background: url("https://i.postimg.cc/KYBz5VM8/884f3d0c45258e98b1bc1f22cc20a17c.jpg") center/cover no-repeat;
+  display: flex; justify-content: center; align-items: center; position: relative;
+}
+.intro-bg::before { content: ""; position: absolute; width: 100%; height: 100%; background: rgba(0,0,0,0.5); }
+.intro-content { position: relative; z-index: 2; }
+
+#login { justify-content: center; align-items: center; background: #0f0f1a; }
+.login-box {
+  width: 85%; max-width: 320px; padding: 30px; border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1); text-align: center;
+  display: flex; flex-direction: column; gap: 15px;
+}
+.input-group { position: relative; width: 100%; }
+.input-group input {
+  width: 100%; padding: 12px 40px 12px 12px; border-radius: 12px; border: none;
+  background: rgba(255, 255, 255, 0.1); color: white; text-align: center; outline: none;
+}
+.icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #ff4b7d; }
+.login-box button {
+  padding: 12px; border: none; border-radius: 12px;
+  background: linear-gradient(45deg, #ff4b7d, #ff7aa2);
+  color: white; font-weight: bold; cursor: pointer;
+}
+
+#site { padding-top: 80px; height: auto; display: none; }
+nav {
+  position: fixed; top: 15px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 15px; background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(15px); padding: 12px 20px; border-radius: 25px; z-index: 1000;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+nav a { color: white; font-size: 18px; }
+
+section { padding: 30px 20px; display: flex; justify-content: center; }
+.card {
+  width: 100%; max-width: 500px; background: rgba(255,255,255,0.06);
+  padding: 25px; border-radius: 20px; text-align: center;
+}
+
+/* ستايل مشغل الموسيقى */
+.music-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 75, 125, 0.3);
+    padding: 30px;
+    border-radius: 30px;
+    width: 100%;
+    max-width: 350px;
+    text-align: center;
+}
+.album-art {
+    width: 100px; height: 100px;
+    background: linear-gradient(45deg, #ff4b7d, #ff7aa2);
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    box-shadow: 0 10px 20px rgba(255, 75, 125, 0.3);
+    animation: pulse 2s infinite;
+}
+.album-art i { font-size: 40px; color: white; }
+.play-btn {
+    background: #ff4b7d; border: none; width: 60px; height: 60px;
+    border-radius: 50%; color: white; font-size: 20px; cursor: pointer;
+    transition: 0.3s; display: flex; justify-content: center; align-items: center; margin: 0 auto;
+}
+@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+/* العداد */
+#counter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 20px; }
+.time-unit { background: rgba(255, 75, 125, 0.1); padding: 10px 5px; border-radius: 12px; border: 1px solid rgba(255, 75, 125, 0.2); }
+.time-unit span { display: block; font-size: 18px; font-weight: bold; color: #ff7aa2; }
+.time-unit label { font-size: 10px; color: #ccc; }
+
+/* الرسالة */
+#message-box { background: rgba(255,255,255,0.08); padding: 25px; border-radius: 20px; text-align: center; max-width: 400px; margin: 0 auto; color: white; }
+#message-box h2 { color: #ff7aa2; margin-bottom: 10px; }
+#message-box button { margin-top: 15px; padding: 10px 20px; border-radius: 25px; border: none; background: #ff4b7d; color: white; font-weight: bold; cursor: pointer; }
+
+/* الصور والفيديو */
+.image-row { display: flex; gap: 10px; margin-top: 15px; }
+.img-box { flex: 1; border-radius: 15px; overflow: hidden; border: 1px solid rgba(255,75,125,0.3); }
+.img-box img { width: 100%; height: 160px; object-fit: cover; }
+video { width: 100%; border-radius: 12px; margin-top: 15px; }
+
+/* الأسئلة */
+.lock-btn-style { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 50px; padding: 15px; cursor: pointer; width: 100%; }
+.q-circle-icon { width: 55px; height: 55px; background: #ff4b7d; border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; }
+.answer-wrapper { background: rgba(0, 0, 0, 0.5); border: 2px solid rgba(255, 255, 255, 0.15); border-radius: 20px; padding: 15px; margin-bottom: 20px; }
+#answerInput { width: 100%; background: transparent; border: none; color: white; font-size: 17px; text-align: center; outline: none; height: 80px; font-family: 'Cairo'; }
+.confirm-btn-style { background: #ff4b7d; color: white; border: none; width: 100%; padding: 14px; border-radius: 40px; font-size: 18px; font-weight: bold; cursor: pointer; }
+
+.last-btn { margin: 40px auto; display: block; width: 80%; max-width: 280px; padding: 15px; border: none; border-radius: 15px; background: #ff4b7d; color: white; font-weight: bold; cursor: pointer; }
+
+.modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: none; justify-content: center; align-items: center; z-index: 2000; }
+.modal-content { background: #1c1c2e; padding: 30px; border-radius: 20px; text-align: center; width: 85%; max-width: 350px; }
+</style>
+</head>
+
+<body>
+
+<div id="intro" class="page active">
+  <div class="intro-bg">
+    <div class="intro-content">
+      <h1>malak❤️ 𝒎𝒐𝒉𝒂𝒎𝒆𝒅</h1>
+      <p>Our Story ✨</p>
+    </div>
+  </div>
+</div>
+
+<div id="login" class="page">
+  <div class="login-box">
+    <h2>Private Access 🔐</h2>
+    <div class="input-group">
+      <i class="fa-solid fa-user icon"></i>
+      <input type="text" id="nameInput" placeholder="اسمك">
+    </div>
+    <div class="input-group">
+      <i class="fa-solid fa-lock icon"></i>
+      <input type="password" id="pass" placeholder="كلمة السر">
+    </div>
+    <button onclick="login()">دخول</button>
+    <p id="errorMsg" style="color: #ff7aa2; font-size: 14px;"></p>
+  </div>
+</div>
+
+<div id="site" class="page">
+  <nav>
+    <a href="#music-section"><i class="fa-solid fa-music"></i></a>
+    <a href="#time"><i class="fa-solid fa-clock"></i></a>
+    <a href="#message-box"><i class="fa-solid fa-envelope"></i></a>
+    <a href="#gallery"><i class="fa-solid fa-images"></i></a>
+    <a href="#video-section"><i class="fa-solid fa-video"></i></a>
+    <a href="#questions-section"><i class="fa-solid fa-comment-heart"></i></a>
+  </nav>
+
+  <section id="music-section">
+    <div class="music-card">
+        <div class="album-art"><i class="fas fa-heart"></i></div>
+        <h2 style="font-size: 1.2rem; margin-bottom: 15px;">خليني جمبك ❤️</h2>
+        <button class="play-btn" id="playPauseBtn"><i class="fas fa-play" id="musicIcon"></i></button>
+        <audio id="myAudio"><source src="خلينى جمبك.mp3" type="audio/mpeg"></audio>
+    </div>
+  </section>
+
+  <section id="time">
+    <div class="card">
+      <h2>⏳ بقالنا مع بعض</h2>
+      <div id="counter">
+        <div class="time-unit"><span id="d">0</span><label>يوم</label></div>
+        <div class="time-unit"><span id="h">0</span><label>ساعة</label></div>
+        <div class="time-unit"><span id="m">0</span><label>دقيقة</label></div>
+        <div class="time-unit"><span id="s">0</span><label>ثانية</label></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="msg-section">
+    <div id="message-box">
+      <h2>💌 رسالة ليكي</h2>
+      <p id="message-text">انتي مش بس حبيبتي… انتي كل حاجة حلوة في حياتي ❤️</p>
+      <button onclick="showMore()">اقرأي كمان ✨</button>
+      <p id="more-text" style="display:none; margin-top:15px; color:#ff7aa2;">مهما حصل بينا، أنا عمري ما هسيبك… انتي اختياري كل يوم ❤️</p>
+    </div>
+  </section>
+
+<section id="gallery">
+  <div class="card">
+    <h2>🖼️ الصور</h2>
+    <div class="image-row">
+      <div class="img-box">
+        <img src="https://i.postimg.cc/wBvn2GS9/IMG-20250616-WA0280.jpg">
+      </div>
+      <div class="img-box">
+        <img src="https://i.postimg.cc/MKQ4rBPp/IMG-20250616-WA0238.jpg">
+      </div>
+    </div>
+  </div>
+</section>
+
+  <section id="video-section">
+    <div class="card">
+      <h2>🎬 الفيديو</h2>
+      <video controls><source src="Ss.mp4"></video>
+    </div>
+  </section>
+
+  <section id="questions-section">
+      <div class="q-container" style="width: 100%; max-width: 500px;">
+          <div id="start-questions-section" class="lock-btn-style" onclick="showRealQuestions()">
+              <h3 style="text-align:center"><i class="fa-solid fa-lock" style="color:#ff4b7d; margin-left:8px;"></i> لسه مخلصتش دوسي هنا ❤️🙋‍♀️</h3>
+          </div>
+          <div id="real-questions-box" style="display:none; background:rgba(255,255,255,0.06); padding:25px; border-radius:20px; text-align:center">
+              <div class="q-circle-icon"><i class="fa-solid fa-comment-dots" style="color:white; font-size:24px"></i></div>
+              <h2 id="questionTitle" style="margin-bottom:25px; font-size:20px">إيه أكتر حاجة بتحبيها فيا؟ ❤️</h2>
+              <form id="my-form">
+                  <div class="answer-wrapper"><textarea name="answer" id="answerInput" placeholder="اكتبي إجابتك هنا..."></textarea></div>
+                  <button type="submit" id="submitBtn" class="confirm-btn-style">تأكيد ✨</button>
+              </form>
+              <p id="thankYouMsg" style="margin-top:15px; color:#ff7aa2; display:none; font-weight:bold"></p>
+          </div>
+      </div>
+  </section>
+
+  <button class="last-btn" onclick="openModal()">أخر حاجة ليكى 💌</button>
+</div>
+
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <p>بحبك يا ملك ❤️</p>
+    <button onclick="closeModal()" style="margin-top:20px; padding:10px 20px; border:none; border-radius:10px; background:#ff4b7d; color:white;">إغلاق</button>
+  </div>
+</div>
+
+<script>
+// التحكم في الموسيقى
+const audio = document.getElementById('myAudio');
+const musicBtn = document.getElementById('playPauseBtn');
+const musicIcon = document.getElementById('musicIcon');
+
+musicBtn.addEventListener('click', () => {
+    if (audio.paused) {
+        audio.play();
+        musicIcon.classList.remove('fa-play'); musicIcon.classList.add('fa-pause');
+        musicBtn.style.background = '#2ed573';
+    } else {
+        audio.pause();
+        musicIcon.classList.remove('fa-pause'); musicIcon.classList.add('fa-play');
+        musicBtn.style.background = '#ff4b7d';
+    }
+});
+
+window.onload = () => {
+  setTimeout(() => { switchPage("intro", "login"); }, 2500);
+  createHearts();
+};
+
+function login() {
+  let name = document.getElementById("nameInput").value.trim();
+  let pass = document.getElementById("pass").value;
+  if(name === "ملك" && pass === "1111") {
+    switchPage("login", "site");
+    startCounter();
+  } else { document.getElementById("errorMsg").innerText = "بيانات غلط 😏"; }
+}
+
+function switchPage(hideId, showId) {
+  document.getElementById(hideId).style.display = "none";
+  let showEl = document.getElementById(showId);
+  showEl.style.display = (showId === "site") ? "block" : "flex";
+  setTimeout(() => { showEl.style.opacity = "1"; showEl.style.transform = "scale(1)"; }, 50);
+}
+
+function startCounter() {
+  const startDate = new Date("2025-06-11T00:00:00");
+  setInterval(() => {
+    const diff = new Date() - startDate;
+    document.getElementById("d").innerText = Math.floor(diff / 86400000);
+    document.getElementById("h").innerText = Math.floor((diff / 3600000) % 24);
+    document.getElementById("m").innerText = Math.floor((diff / 60000) % 60);
+    document.getElementById("s").innerText = Math.floor((diff / 1000) % 60);
+  }, 1000);
+}
+
+function createHearts() {
+  setInterval(() => {
+    const heart = document.createElement("i");
+    heart.classList.add("fa-solid", "fa-heart", "heart-particle");
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => { heart.remove(); }, 6000);
+  }, 400);
+}
+
+function showMore(){
+  const more = document.getElementById("more-text");
+  more.style.display = (more.style.display === "none") ? "block" : "none";
+}
+
+function showRealQuestions() {
+    document.getElementById("start-questions-section").style.display = "none";
+    document.getElementById("real-questions-box").style.display = "block";
+}
+
+const extraQuestions = ["نفسك نروح فين؟ ✈️", "أكتر موقف مش قادرة تنسيه؟ 🥺", "كلمة واحدة توصفيني بيها؟ 💎"];
+let currentQ = 0;
+
+document.getElementById("my-form").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById("submitBtn");
+  const status = document.getElementById("thankYouMsg");
+  btn.disabled = true;
+
+  try {
+    const response = await fetch("https://formspree.io/f/mkopwpkq", {
+      method: "POST", body: new FormData(e.target), headers: { 'Accept': 'application/json' }
+    });
+    if (response.ok) {
+      status.innerText = "وصلت لقلبي! 🥰"; status.style.display = "block";
+      this.reset();
+      setTimeout(() => {
+        status.style.display = "none";
+        if (currentQ < extraQuestions.length) document.getElementById("questionTitle").innerText = extraQuestions[currentQ++];
+        else { document.getElementById("questionTitle").innerText = "خلصنا.. بحبك! 🌹"; document.getElementById("my-form").style.display = "none"; }
+        btn.disabled = false;
+      }, 2000);
+    }
+  } catch { alert("خطأ!"); btn.disabled = false; }
+});
+
+function openModal() { document.getElementById("modal").style.display = "flex"; }
+function closeModal() { document.getElementById("modal").style.display = "none"; }
+</script>
+</body>
+</html>
